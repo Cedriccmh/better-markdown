@@ -1,0 +1,737 @@
+{
+  "editor.tokenColorCustomizations": {
+    "[Default Dark Modern]": {
+      "textMateRules": [
+        // =========================
+        // B) 标题（ATX / Setext）
+        // =========================
+        // 标题前的 # 符号（弱化）
+        {
+          "name": "MD: heading markers (#)",
+          "scope": [
+            "punctuation.definition.heading.markdown",
+            "heading.1.markdown punctuation.definition.heading.markdown",
+            "heading.2.markdown punctuation.definition.heading.markdown",
+            "heading.3.markdown punctuation.definition.heading.markdown",
+            "heading.4.markdown punctuation.definition.heading.markdown",
+            "heading.5.markdown punctuation.definition.heading.markdown",
+            "heading.6.markdown punctuation.definition.heading.markdown"
+          ],
+          "settings": { "foreground": "#6B7480" }
+        },
+        // 标题文字（分级：你可以按喜好改色；scope 以 Inspect 为准）
+        {
+          "name": "MD: heading 1",
+          "scope": [
+            "heading.1.markdown entity.name.section.markdown",
+            "markup.heading.1.markdown"
+          ],
+          "settings": { "foreground": "#ddb5db", "fontStyle": "bold" }
+        },
+        {
+          "name": "MD: heading 2",
+          "scope": [
+            "heading.2.markdown entity.name.section.markdown",
+            "markup.heading.2.markdown"
+          ],
+          "settings": { "foreground": "#d19ecf", "fontStyle": "bold" }
+        },
+        {
+          "name": "MD: heading 3",
+          "scope": [
+            "heading.3.markdown entity.name.section.markdown",
+            "markup.heading.3.markdown"
+          ],
+          "settings": { "foreground": "#C586C0", "fontStyle": "bold" }
+        },
+        {
+          "name": "MD: heading 4",
+          "scope": ["heading.4.markdown entity.name.section.markdown"],
+          "settings": { "foreground": "#b36eaf", "fontStyle": "bold" }
+        },
+        {
+          "name": "MD: heading 5-6 fallback",
+          "scope": [
+            "heading.5.markdown entity.name.section.markdown",
+            "heading.6.markdown entity.name.section.markdown",
+            "entity.name.section.markdown"
+          ],
+          "settings": { "foreground": "#a1539c", "fontStyle": "bold" }
+        },
+
+        // =========================
+        // C) 引用块 Blockquote
+        // =========================
+        // > 符号（弱化）+ 引用内容（整体略偏绿/灰，形成块感）
+        {
+          "name": "MD: blockquote marker",
+          "scope": ["punctuation.definition.quote.begin.markdown"],
+          "settings": { "foreground": "#6B7480" }
+        },
+        {
+          "name": "MD: blockquote content",
+          "scope": ["markup.quote.markdown"],
+          "settings": { "foreground": "#b2cfbb", "fontStyle": "italic" }
+        },
+
+        // =========================
+        // D) 列表（无序/有序/任务列表）
+        // =========================
+        // - * + 以及 1. 2. 的起始符号
+        {
+          "name": "MD: list markers",
+          "scope": [
+            "punctuation.definition.list.begin.markdown",
+            "punctuation.definition.list_item.markdown",
+            "punctuation.definition.list.markdown"
+          ],
+          "settings": { "foreground": "#6B7480" }
+        },
+
+        // =========================
+        // E) 分隔线 / Thematic break
+        // =========================
+        {
+          "name": "MD: horizontal rule",
+          "scope": [
+            "meta.separator.markdown",
+            "punctuation.definition.thematic-break.markdown"
+          ],
+          "settings": { "foreground": "#6A9955" }
+        },
+
+        // =========================
+        // F) 代码：行内 code span
+        // =========================
+        // ` 反引号符号
+        {
+          "name": "MD: inline code backticks",
+          "scope": ["punctuation.definition.raw.markdown"],
+          "settings": { "foreground": "#6B7480" }
+        },
+        // 行内代码内容
+        {
+          "name": "MD: inline code content",
+          "scope": [
+            "markup.inline.raw.string.markdown",
+            "markup.inline.raw.markdown"
+          ],
+          "settings": { "foreground": "#ffa26c" }
+        },
+
+        // =========================
+        // G) 代码：围栏 fenced code block
+        // =========================
+        // 围栏 ``` / ~~~（只改围栏，不动代码内容）
+        {
+          "name": "MD: fenced code fence",
+          "scope": [
+            "markup.fenced_code.block.markdown punctuation.definition.markdown"
+          ],
+          "settings": { "foreground": "#6A9955" }
+        },
+        // ```lang 里的语言名 / 属性（VS Code 内置 grammar 里就有这些命名）
+        {
+          "name": "MD: fenced code language label",
+          "scope": [
+            "fenced_code.block.language.markdown",
+            "fenced_code.block.language.attributes.markdown"
+          ],
+          "settings": { "foreground": "#C586C0", "fontStyle": "italic" }
+        },
+        // fenced code block 的容器本体（轻微提亮，形成“块”）
+        {
+          "name": "MD: fenced code block container",
+          "scope": ["markup.fenced_code.block.markdown"],
+          "settings": { "foreground": "#C9D1D9" }
+        },
+
+        // =========================
+        // H) 链接 & 图片（inline / reference）
+        // =========================
+        // []、() 这些标点（弱化）
+        {
+          "name": "MD: link punctuation",
+          "scope": [
+            "punctuation.definition.link.title.begin.markdown",
+            "punctuation.definition.link.title.end.markdown",
+            "punctuation.definition.metadata.markdown",
+            "punctuation.definition.link.markdown",
+            "punctuation.definition.string.begin.markdown",
+            "punctuation.definition.string.end.markdown"
+          ],
+          "settings": { "foreground": "#6B7480" }
+        },
+        // 可点击 URL（通常是 underline.link）
+        {
+          "name": "MD: link url / underline",
+          "scope": ["markup.underline.link.markdown"],
+          "settings": { "foreground": "#aaaa84", "fontStyle": "underline" }
+        },
+        // 链接文字（[] 里的标题）
+        {
+          "name": "MD: link text/title",
+          "scope": [
+            "string.other.link.title.markdown",
+            "meta.link.inline.markdown"
+          ],
+          "settings": { "foreground": "#DCDCAA" }
+        },
+        // 图片：! 以及图片描述
+        {
+          "name": "MD: image alt text",
+          "scope": [
+            "string.other.link.description.markdown",
+            "meta.image.inline.markdown"
+          ],
+          "settings": { "foreground": "#B8F7A5" }
+        },
+        // 引用式链接定义 [id]: url
+        {
+          "name": "MD: link reference definition",
+          "scope": [
+            "meta.link.reference.def.markdown",
+            "meta.link.reference.definition.markdown"
+          ],
+          "settings": { "foreground": "#8B949E" }
+        },
+
+        // =========================
+        // I) 强调：italic / bold / strike
+        // =========================
+        // * / _ 标记符（弱化）
+        {
+          "name": "MD: emphasis markers",
+          "scope": [
+            "punctuation.definition.italic.markdown",
+            "punctuation.definition.bold.markdown"
+          ],
+          "settings": { "foreground": "#6B7480" }
+        },
+        // 斜体内容
+        {
+          "name": "MD: italic content",
+          "scope": ["markup.italic.markdown"],
+          "settings": { "fontStyle": "italic", "foreground": "#4EC9B0" }
+        },
+        // 粗体内容
+        {
+          "name": "MD: bold content",
+          "scope": ["markup.bold.markdown"],
+          "settings": { "fontStyle": "bold" }
+        },
+        // 删除线 ~~（GFM 常用）
+        {
+          "name": "MD: strikethrough",
+          "scope": [
+            "markup.strikethrough.markdown",
+            "punctuation.definition.strikethrough.markdown"
+          ],
+          "settings": { "foreground": "#8B949E", "fontStyle": "strikethrough" }
+        },
+
+        // =========================
+        // J) 表格（GFM tables）
+        // =========================
+        // | 竖线（弱化），表格内容略提亮
+        {
+          "name": "MD: table pipes / separators",
+          "scope": [
+            "punctuation.definition.table.markdown",
+            "punctuation.separator.table.markdown"
+          ],
+          "settings": { "foreground": "#81a0b4" }
+        },
+
+        // =========================
+        // L) 转义 / 实体 / 特殊字符
+        // =========================
+        // 反斜杠转义 \* \_ \# ...（如果你的 grammar 标了 escape）
+        {
+          "name": "MD: escapes",
+          "scope": ["constant.character.escape.markdown"],
+          "settings": { "foreground": "#C586C0" }
+        },
+        // HTML 实体 &amp; &gt; ...（可选）
+        {
+          "name": "MD: entities",
+          "scope": ["constant.character.entity.markdown"],
+          "settings": { "foreground": "#C586C0" }
+        },
+
+        // =========================
+        // M) Front Matter（YAML/TOML 等，很多人写博客会用）
+        // =========================
+        // --- 分隔符（弱化灰色）
+        {
+          "name": "MD: front matter delimiters",
+          "scope": [
+            "punctuation.definition.begin.frontmatter",
+            "punctuation.definition.end.frontmatter"
+          ],
+          "settings": { "foreground": "#6B7480" }
+        },
+        // YAML 键名（如 title:, date:, tags:）
+        {
+          "name": "MD: frontmatter YAML keys",
+          "scope": [
+            "entity.name.tag.yaml",
+            "meta.embedded.block.frontmatter entity.name.tag.yaml"
+          ],
+          "settings": { "foreground": "#79C0FF" }
+        },
+        // YAML 冒号分隔符
+        {
+          "name": "MD: frontmatter YAML colon",
+          "scope": ["punctuation.separator.key-value.yaml"],
+          "settings": { "foreground": "#6B7480" }
+        },
+        // YAML 字符串值（带引号）
+        {
+          "name": "MD: frontmatter YAML quoted strings",
+          "scope": ["string.quoted.double.yaml", "string.quoted.single.yaml"],
+          "settings": { "foreground": "#A5D6A7" }
+        },
+        // YAML 无引号纯文本值
+        {
+          "name": "MD: frontmatter YAML unquoted strings",
+          "scope": [
+            "string.unquoted.plain.in.yaml",
+            "string.unquoted.plain.out.yaml"
+          ],
+          "settings": { "foreground": "#CE9178" }
+        },
+        // YAML 布尔值/null
+        {
+          "name": "MD: frontmatter YAML booleans",
+          "scope": [
+            "constant.language.boolean.yaml",
+            "constant.language.null.yaml"
+          ],
+          "settings": { "foreground": "#569CD6" }
+        },
+        // YAML 数字
+        {
+          "name": "MD: frontmatter YAML numbers",
+          "scope": ["constant.numeric.yaml"],
+          "settings": { "foreground": "#B5CEA8" }
+        },
+        // YAML 列表标记 -
+        {
+          "name": "MD: frontmatter YAML list markers",
+          "scope": ["punctuation.definition.block.sequence.item.yaml"],
+          "settings": { "foreground": "#6B7480" }
+        }
+      ]
+    }
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "cursor.cpp.enablePartialAccepts": true,
+  "update.releaseTrack": "prerelease",
+  "cursor.general.disableHttp2": true,
+  "highlight.regex.regexes": [
+    {
+      "name": "md-datetime-version",
+      "active": true,
+      "languageIds": ["markdown"],
+      "regexes": [
+        {
+          "regex": "(?<date>\\d{4}[-/]\\d{1,2}[-/]\\d{1,2})",
+          "regexFlag": "gm",
+          "decorations": [
+            {
+              "index": "date",
+              "borderRadius": "4px",
+              "dark": {
+                "color": "#FFCB6B",
+                "backgroundColor": "#FFCB6B15"
+              },
+              "light": {
+                "color": "#B5651D",
+                "backgroundColor": "#B5651D12"
+              }
+            }
+          ]
+        },
+        {
+          "regex": "(?<time>\\d{1,2}:\\d{2}(?::\\d{2})?(?:\\s*[APap][Mm])?)",
+          "regexFlag": "gm",
+          "decorations": [
+            {
+              "index": "time",
+              "borderRadius": "4px",
+              "dark": {
+                "color": "#FFCB6B",
+                "backgroundColor": "#FFCB6B15"
+              },
+              "light": {
+                "color": "#B5651D",
+                "backgroundColor": "#B5651D12"
+              }
+            }
+          ]
+        },
+        {
+          "regex": "(?<version>\\bv\\d+\\.\\d+(?:\\.\\d+)?(?:-[\\w.]+)?\\b)",
+          "regexFlag": "gmi",
+          "decorations": [
+            {
+              "index": "version",
+              "borderRadius": "4px",
+              "fontWeight": "500",
+              "dark": {
+                "color": "#FF8A80",
+                "backgroundColor": "#FF8A8018"
+              },
+              "light": {
+                "color": "#C62828",
+                "backgroundColor": "#C6282812"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "md-numbers",
+      "active": true,
+      "languageIds": ["markdown"],
+      "regexes": [
+        {
+          "regexFlag": "gmu",
+          "regex": "(?<!#[#\\s]*\\s)(?<![a-zA-Z_#.\\\\/@])(\\d+(?:\\.\\d+)?(?:°(?:[x×]\\d+)?|%)?)(?![a-zA-Z_\\\\/@])",
+          "decorations": [
+            {
+              "index": 1,
+              "borderRadius": "3px",
+              "fontWeight": "500",
+              "dark": {
+                "color": "#6EE7B7",
+                "backgroundColor": "#6EE7B715"
+              },
+              "light": {
+                "color": "#059669",
+                "backgroundColor": "#05966912"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "md-semantic-labels",
+      "active": true,
+      "languageIds": ["markdown"],
+      "regexes": [
+        {
+          "regex": "(?<note>\\b(?:NOTE|Info|提示))[：:]",
+          "regexFlag": "gmi",
+          "decorations": [
+            {
+              "index": "note",
+              "borderRadius": "3px",
+              "fontWeight": "bold",
+              "dark": {
+                "color": "#58A6FF",
+                "backgroundColor": "#58A6FF20"
+              },
+              "light": {
+                "color": "#0969DA",
+                "backgroundColor": "#0969DA15"
+              }
+            }
+          ]
+        },
+        {
+          "regex": "(?<warn>\\b(?:WARNING|WARN|CAUTION|注意|警告))[：:]",
+          "regexFlag": "gmi",
+          "decorations": [
+            {
+              "index": "warn",
+              "borderRadius": "3px",
+              "fontWeight": "bold",
+              "dark": {
+                "color": "#D29922",
+                "backgroundColor": "#D2992220"
+              },
+              "light": {
+                "color": "#9A6700",
+                "backgroundColor": "#9A670015"
+              }
+            }
+          ]
+        },
+        {
+          "regex": "(?<danger>\\b(?:DANGER|ERROR|危险|错误))[：:]",
+          "regexFlag": "gmi",
+          "decorations": [
+            {
+              "index": "danger",
+              "borderRadius": "3px",
+              "fontWeight": "bold",
+              "dark": {
+                "color": "#F85149",
+                "backgroundColor": "#F8514920"
+              },
+              "light": {
+                "color": "#CF222E",
+                "backgroundColor": "#CF222E15"
+              }
+            }
+          ]
+        },
+        {
+          "regex": "(?<tip>\\b(?:TIP|HINT|技巧|建议))[：:]",
+          "regexFlag": "gmi",
+          "decorations": [
+            {
+              "index": "tip",
+              "borderRadius": "3px",
+              "fontWeight": "bold",
+              "dark": {
+                "color": "#3FB950",
+                "backgroundColor": "#3FB95020"
+              },
+              "light": {
+                "color": "#1A7F37",
+                "backgroundColor": "#1A7F3715"
+              }
+            }
+          ]
+        },
+        {
+          "regex": "(?<important>\\b(?:IMPORTANT|重要))[：:]",
+          "regexFlag": "gmi",
+          "decorations": [
+            {
+              "index": "important",
+              "borderRadius": "3px",
+              "fontWeight": "bold",
+              "dark": {
+                "color": "#A371F7",
+                "backgroundColor": "#A371F720"
+              },
+              "light": {
+                "color": "#8250DF",
+                "backgroundColor": "#8250DF15"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "md-task-checkbox",
+      "active": true,
+      "languageIds": ["markdown"],
+      "regexes": [
+        {
+          "regex": "(?<unchecked>- \\[ \\])|(?<checked>- \\[[xX]\\])",
+          "regexFlag": "gm",
+          "decorations": [
+            {
+              "index": "unchecked",
+              "borderRadius": "3px",
+              "dark": {
+                "color": "#8B949E",
+                "backgroundColor": "#8B949E15"
+              },
+              "light": {
+                "color": "#57606A",
+                "backgroundColor": "#57606A10"
+              }
+            },
+            {
+              "index": "checked",
+              "borderRadius": "3px",
+              "dark": {
+                "color": "#3FB950",
+                "backgroundColor": "#3FB95025"
+              },
+              "light": {
+                "color": "#1A7F37",
+                "backgroundColor": "#1A7F3720"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "md-tags-mentions",
+      "active": true,
+      "languageIds": ["markdown"],
+      "regexes": [
+        {
+          "regex": "(?<=\\s|^)(?<hashtag>#(?!(?:todo|critical)\\b)[\\p{L}\\p{N}_\\/-]+)",
+          "regexFlag": "gmu",
+          "decorations": [
+            {
+              "index": "hashtag",
+              "borderRadius": "3px",
+              "dark": {
+                "color": "#79C0FF",
+                "backgroundColor": "#79C0FF15"
+              },
+              "light": {
+                "color": "#0550AE",
+                "backgroundColor": "#0550AE10"
+              }
+            }
+          ]
+        },
+        {
+          "regex": "(?<mention>@[\\p{L}\\p{N}_-]+)",
+          "regexFlag": "gmu",
+          "decorations": [
+            {
+              "index": "mention",
+              "borderRadius": "3px",
+              "dark": {
+                "color": "#D2A8FF",
+                "backgroundColor": "#D2A8FF15"
+              },
+              "light": {
+                "color": "#8250DF",
+                "backgroundColor": "#8250DF10"
+              }
+            }
+          ]
+        },
+        {
+          "regex": "(?<wikilink>\\[\\[[^\\]]+\\]\\])",
+          "regexFlag": "gm",
+          "decorations": [
+            {
+              "index": "wikilink",
+              "borderRadius": "3px",
+              "textDecoration": "underline",
+              "dark": {
+                "color": "#7EE787"
+              },
+              "light": {
+                "color": "#116329"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "md-placeholders",
+      "active": true,
+      "languageIds": ["markdown"],
+      "regexes": [
+        {
+          "regex": "(?<placeholder>\\{\\{?[\\w.-]+\\}\\}?)",
+          "regexFlag": "gm",
+          "decorations": [
+            {
+              "index": "placeholder",
+              "fontStyle": "italic",
+              "dark": {
+                "color": "#FF9BE8"
+              },
+              "light": {
+                "color": "#BF3989"
+              }
+            }
+          ]
+        },
+        {
+          "regex": "(?<envvar>\\$[A-Z_][A-Z0-9_]*)",
+          "regexFlag": "gm",
+          "decorations": [
+            {
+              "index": "envvar",
+              "dark": {
+                "color": "#7EE787"
+              },
+              "light": {
+                "color": "#116329"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TODO/CRITICAL",
+      "description": "Highlight TODO and CRITICAL anywhere",
+      "languageRegex": "\\b(c|cpp|go|java|javascript|php|rust|typescript|markdown|lua)\\b",
+      "regexes": [
+        {
+          "regex": "\\b(?<todo>TODO)\\b|\\b(?<critical>CRITICAL)\\b",
+          "regexFlag": "gmi",
+          "regexLimit": 25000,
+          "decorations": [
+            {
+              "index": "todo",
+              "borderRadius": "4px",
+              "fontWeight": "bold",
+              "overviewRulerColor": "#FF9900FF",
+              "overviewRulerLane": 4,
+              "light": {
+                "color": "#000000",
+                "backgroundColor": "#FF990050",
+                "border": "1px solid #FF990090"
+              },
+              "dark": {
+                "color": "#FFFFFF",
+                "backgroundColor": "#FF990090",
+                "border": "1px solid #FF990050"
+              }
+            },
+            {
+              "index": "critical",
+              "borderRadius": "4px",
+              "fontWeight": "bold",
+              "overviewRulerColor": "#FF0000FF",
+              "overviewRulerLane": 4,
+              "light": {
+                "color": "#000000",
+                "backgroundColor": "#FF000050",
+                "border": "1px solid #FF000090"
+              },
+              "dark": {
+                "color": "#FFFFFF",
+                "backgroundColor": "#FF000090",
+                "border": "1px solid #FF000050"
+              }
+            }
+          ]
+        }
+      ],
+      "active": true
+    },
+    {
+      "name": "md-paths",
+      "description": "Highlight Windows file paths",
+      "active": true,
+      "languageIds": ["markdown"],
+      "regexes": [
+        {
+          "regex": "(?<path>(?<![A-Za-z])[A-Za-z]:[\\\\/][^\\s<>()]+|(?<![\\w\\/])\\.\\.?[\\\\/][^\\s<>()]+)",
+          "regexFlag": "gm",
+          "decorations": [
+            {
+              "index": "path",
+              "borderRadius": "3px",
+              "fontFamily": "monospace",
+              "dark": {
+                "color": "#CE9178",
+                "backgroundColor": "#CE917812"
+              },
+              "light": {
+                "color": "#A31515",
+                "backgroundColor": "#A3151510"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
